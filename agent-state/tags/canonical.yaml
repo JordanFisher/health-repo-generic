@@ -1,0 +1,77 @@
+# Canonical Tags
+# These tags categorize all health-related entities.
+# Add condition-specific tags (e.g. a biomarker or drug class) as they become
+# relevant to this user.
+
+- id: cardiovascular
+  name: Cardiovascular
+  description: Heart health, blood pressure, circulation, lipids
+- id: gut-health
+  name: Gut Health
+  description: Digestion, microbiome, GERD, stool quality, SIBO
+- id: hormones
+  name: Hormones
+  description: Thyroid, cortisol, and other endocrine markers
+- id: neurological
+  name: Neurological
+  description: Headaches, brain fog, sleep, cognition
+- id: vascular
+  name: Vascular Function
+  description: Endothelial function, circulation, blood flow
+- id: autoimmune
+  name: Autoimmune
+  description: ANA, inflammation, sensitivities, immune markers
+- id: metabolic
+  name: Metabolic
+  description: Glucose, insulin, HbA1c, uric acid
+- id: genetics
+  name: Genetics
+  description: SNPs, genetic variants, pharmacogenomics
+- id: supplements
+  name: Supplements
+  description: Vitamins, minerals, compounds, nutraceuticals
+- id: medications
+  name: Medications
+  description: Pharmaceuticals, prescriptions, drugs
+- id: diet
+  name: Diet
+  description: Nutrition, food sensitivities, macros, food timing
+- id: exercise
+  name: Exercise
+  description: Zone 2, lifting, recovery, cardio, HRV
+- id: lifestyle
+  name: Lifestyle
+  description: Sleep, stress, habits, circadian rhythm
+- id: symptoms
+  name: Symptoms
+  description: Symptom tracking, patterns, severity
+- id: biomarkers
+  name: Biomarkers
+  description: Lab tests, tracking metrics, blood work
+- id: interactions
+  name: Interactions
+  description: Drug/supplement interactions, contraindications
+- id: protocols
+  name: Protocols
+  description: Treatment protocols, stacks, regimens, timing
+- id: research
+  name: Research
+  description: Literature review, study analysis, PubMed
+- id: mechanism
+  name: Mechanism
+  description: Mechanistic understanding, pathways, biochemistry
+- id: evidence
+  name: Evidence
+  description: Evidence quality, RCTs, meta-analyses
+- id: arrhythmia
+  name: Arrhythmia
+  description: Heart rhythm, palpitations, PVCs
+- id: sleep
+  name: Sleep
+  description: Sleep quality, insomnia, recovery
+- id: migraines
+  name: Migraines
+  description: Headaches, triggers, aura
+- id: health-repo-meta
+  name: Health-Repo Meta
+  description: Discussions about this repo system itself

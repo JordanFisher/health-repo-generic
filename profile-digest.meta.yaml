@@ -1,0 +1,23 @@
+created_at: '2026-01-01T00:00:00Z'
+updated_at: '2026-01-01T00:00:00Z'
+downloaded_at: null
+tags:
+- genetics
+- biomarkers
+doc_type: note
+provenance: manual
+provenance_why: Tier-1 digest inlined into CLAUDE.md so every session starts with decision-critical context.
+source_document: null
+source_url: null
+source_title: null
+parent_proposal_id: null
+search_index:
+- profile digest decision critical
+- headline biomarkers
+- always-on safety rules
+summary: Decision-critical biomarkers + genetics, one screen. Inlined into CLAUDE.md.
+summary_short: Decision-critical biomarkers + genetics, one screen. Inlined into CLAUDE.md.
+claude_md: full
+bundles:
+  review: full
+content_hash: 8007143f5fcf7b49435f5ecec1d80a10f34224c82929cfc7ba0cd9b2f3f154a8

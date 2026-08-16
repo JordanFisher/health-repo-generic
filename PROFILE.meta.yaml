@@ -1,0 +1,26 @@
+created_at: '2026-01-01T00:00:00Z'
+updated_at: '2026-01-01T00:00:00Z'
+downloaded_at: null
+tags:
+- genetics
+- biomarkers
+- symptoms
+doc_type: note
+provenance: manual
+provenance_why: Canonical health profile -- the single source of truth every recommendation personalizes
+  off.
+source_document: null
+source_url: null
+source_title: null
+parent_proposal_id: null
+search_index:
+- health profile conditions biomarkers
+- genetics SNP table pharmacogenomics
+- family history timeline
+summary: 'Full profile: conditions, biomarkers, genetics, family history, timeline. FILL THIS IN FIRST.'
+summary_short: 'Full profile: conditions, biomarkers, genetics, family history, timeline. FILL THIS IN
+  FIRST.'
+claude_md: short
+bundles:
+  review: full
+content_hash: 808832a3965344e8241826f4eb16dbf53b787184d52b6fc86f3c7087b4c7e982

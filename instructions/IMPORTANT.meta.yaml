@@ -1,0 +1,23 @@
+created_at: '2026-05-31T15:45:24.016943Z'
+updated_at: '2026-06-02T05:01:16.400226Z'
+downloaded_at: null
+tags:
+- health-repo-meta
+doc_type: note
+provenance: manual
+provenance_why: Agent operating instructions; spine member of CLAUDE.md (claude_md=full).
+source_document: null
+source_url: null
+source_title: null
+parent_proposal_id: null
+search_index: []
+summary: 'Agent operating instructions: 3-layer protocol pointers, read-running-notes-first rule, CLAUDE.md
+  tiering + backprop rules, observation logging, decision framework.'
+summary_short: Agent operating instructions / key health context.
+claude_md: full
+bundles: {}
+sync_with: []
+review_passes: []
+references: []
+referenced_by: []
+content_hash: 86e480206b47ef3bd7f5c061299ab010ea33b9548fd76e719aeae3000d903008

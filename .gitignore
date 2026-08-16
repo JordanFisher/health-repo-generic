@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# uv
+.uv/
+uv.lock
+
+# Ephemeral agent files - never commit
+current_goal.md
+auto_mode.yaml
+scratchpad.md
+historical_scratchpads/
+
+# Environment and secrets - NEVER commit
+.env
+.env.*
+*.env
+!.env.example
+
+# Raw genetic data - LARGE and maximally identifying.
+# Commit the analysis, never the genome.
+*.vcf
+*.vcf.gz
+*.fastq
+*.fastq.gz
+*.bam
+*.cram
+external-docs/**/genome_*.txt
+external-docs/**/*wgs*/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs (may want to keep some, but ignore by default)
+*.log
+logs/conversations/
+
+# Credentials for any integration
+*credentials*.json
+*token*.json
+.ruff_cache/

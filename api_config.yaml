@@ -1,0 +1,120 @@
+# Health-Repo API Configuration
+# This file defines which models to use for various tasks.
+# API keys should be stored in .env (never committed)
+#
+# IMPORTANT: All code must use these config references instead of hardcoded model names.
+# See instructions/code_style.md for enforcement rules.
+
+# Default models for different roles
+# ALWAYS use the LATEST, BIGGEST model available for each role
+# See instructions/code_style.md for enforcement rules
+models:
+  # Primary reasoning/coding model - use the best available
+  primary:
+    provider: anthropic
+    model: claude-fable-5
+    # Fable's safety classifiers sometimes decline biology/medicine prompts -- which is
+    # most of this repo. Opus 5 is the bio-safe second engine. See lib/anthropic_fallback.py.
+    fallback_model: claude-opus-5
+    effort: high  # general-purpose; the review roles below go xhigh
+
+  # For critique and second-opinion tasks - external perspective (Gemini)
+  # Uses thinking_level: high for maximum reasoning depth
+  critic:
+    provider: google
+    model: gemini-3.1-pro-preview  # flagship; stable fallback is gemini-2.5-pro
+    # high on 3.1-pro == "Deep Think Mini": deep, but slow and pricey. Worth it for
+    # review work; use low/minimal for routine calls.
+    thinking_level: high
+
+  # For second-opinion tasks - GPT 5.6 Sol with maximum reasoning
+  # Uses GPT-5.6 Sol via Responses API (terra is the cheaper tier if cost matters)
+  # Note: xhigh can take 30+ minutes for complex analysis
+  critic_gpt:
+    provider: openai
+    model: gpt-5.6-sol
+    reasoning_effort: xhigh  # review work is "important"; medium is the routine default
+
+  # For second-opinion tasks - Claude as external critic
+  # Uses extended thinking with 64K token budget for deep analysis
+  critic_claude:
+    provider: anthropic
+    model: claude-fable-5
+    fallback_model: claude-opus-5
+    # NOTE: Fable/Opus 4.6+ use ADAPTIVE thinking. This budget is no longer sent as
+    # `budget_tokens` (that 400s); callers translate it to {"type": "adaptive"} and use
+    # it only to size max_tokens. Kept as a depth hint.
+    thinking_budget: 64000
+    effort: xhigh  # important work. NOT "max" -- max currently underperforms xhigh.
+
+  # Aggregator for tri-review synthesis - Claude evaluates all three reviews
+  # Uses larger thinking budget than individual critics for comprehensive synthesis
+  aggregator:
+    provider: anthropic
+    model: claude-fable-5
+    fallback_model: claude-opus-5
+    thinking_budget: 14000  # depth hint only -- see note on critic_claude
+    effort: xhigh  # synthesis across three reviews is the highest-stakes step
+
+  # For image understanding (vision tasks)
+  image:
+    provider: google
+    model: gemini-3-pro-image-preview
+
+  # For image generation (creating images)
+  image_generation:
+    provider: google
+    model: gemini-3-pro-image-preview
+
+  # For fast/cheap tasks (summarization, selection, simple queries)
+  # Still use the best model - prefer quality over cost
+  fast:
+    provider: google
+    model: gemini-3.7-flash  # GA workhorse
+    thinking_level: low  # routine/mechanical work
+
+  # Anthropic-side equivalent of `fast`, for scripts already on the Anthropic SDK that
+  # only do mechanical JSON selection (goal ranking, insight relevance). Replaced the
+  # hardcoded claude-sonnet-4-20250514 pins in get_relevant_goals.py / review_insights.py.
+  fast_claude:
+    provider: anthropic
+    model: claude-haiku-4-5
+    fallback_model: claude-opus-5
+    effort: low  # mechanical JSON selection
+
+  # For embedding/search
+  embedding:
+    provider: google
+    model: text-embedding-004
+
+# Provider-specific settings
+providers:
+  anthropic:
+    # Uses ANTHROPIC_API_KEY from .env
+    max_tokens: 8192
+    temperature: 0.7
+
+  google:
+    # Uses GEMINI_API_KEY from .env
+    max_tokens: 8192
+    temperature: 0.7
+
+  openai:
+    # Uses OPENAI_API_KEY from .env
+    # GPT-5.5 specs: 400K context window, 128K max output
+    max_tokens: 16384
+    temperature: 0.7
+    # Reasoning effort controls thinking depth (none/low/medium/high)
+    # For gpt-5.5-pro, xhigh is also available
+    default_reasoning_effort: high
+
+# Task-specific overrides (apply on top of role defaults)
+task_overrides:
+  brainstorming:
+    temperature: 0.9
+  critique:
+    temperature: 0.3
+  code_generation:
+    temperature: 0.2
+  diagram_generation:
+    temperature: 0.7

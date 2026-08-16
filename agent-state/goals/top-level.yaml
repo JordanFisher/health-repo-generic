@@ -1,0 +1,16 @@
+# Top-Level Health Goals
+# Priority 1 is highest priority. Keep this list SHORT (2-4 goals) -- it is what the
+# agent uses to break ties when recommendations conflict.
+#
+# Example shape (delete and replace):
+#
+# - id: 2601-00001
+#   title: Optimize Cardiovascular Health
+#   description: >
+#     One paragraph: what is being optimized, why it is the priority, and the
+#     concrete targets. Targets: <marker> <target>, <marker> <target>.
+#   status: active
+#   priority: 1
+#   tags: [cardiovascular]
+
+[]

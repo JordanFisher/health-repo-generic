@@ -1,0 +1,87 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: synthesize-agent
+        name: Synthesize CLAUDE.md
+        entry: uv run python scripts/synthesize_agent.py --stage
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      - id: lint-model-names
+        name: Check for hardcoded model names
+        entry: uv run python scripts/lint_model_names.py
+        language: system
+        types: [python]
+        files: ^(lib/|scripts/|\.claude/skills/)
+
+      - id: lint-proposal-checklists
+        name: Check proposal checklists for pending items
+        entry: uv run python scripts/lint_proposal_checklists.py
+        language: system
+        pass_filenames: false
+        files: ^proposals/
+
+      - id: check-stale-meta
+        name: Check for stale document metadata
+        entry: uv run python scripts/check_stale_meta.py
+        language: system
+        pass_filenames: true
+        files: \.(md|meta\.yaml)$
+        stages: [pre-commit]
+
+      - id: check-sync-coupling
+        name: Check sync-coupled files (warn only)
+        entry: uv run python scripts/check_sync_coupling.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      - id: check-parent-meta
+        name: Check parent proposal metadata
+        entry: uv run python scripts/check_parent_meta.py
+        language: system
+        pass_filenames: true
+        files: ^proposals/.*\.(md|meta\.yaml)$
+        stages: [pre-commit]
+
+      - id: check-decision-tracking
+        name: Check decision tracking for proposal changes
+        entry: uv run python scripts/check_decision_tracking.py
+        language: system
+        pass_filenames: true
+        files: ^proposals/.*/proposal\.md$
+        stages: [pre-commit]
+
+      - id: check-proposal-todos-commit
+        name: Check for TODOs in proposals (warn)
+        entry: uv run python scripts/check_proposal_todos.py --stage commit
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      - id: check-proposal-todos-push
+        name: Check for TODOs in proposals (block)
+        entry: uv run python scripts/check_proposal_todos.py --stage push
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+      - id: check-profile-review
+        name: Check if PROFILE.md needs review
+        entry: uv run python scripts/check_profile_review.py
+        language: system
+        pass_filenames: false
+        files: ^running-notes/
+        stages: [pre-commit]

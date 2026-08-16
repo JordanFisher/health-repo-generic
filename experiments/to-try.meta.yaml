@@ -1,0 +1,21 @@
+created_at: '2026-01-01T00:00:00Z'
+updated_at: '2026-01-01T00:00:00Z'
+downloaded_at: null
+tags:
+- protocols
+- research
+doc_type: note
+provenance: manual
+provenance_why: 'Gated backlog: candidates not yet adopted, each with an explicit promotion trigger.'
+source_document: null
+source_url: null
+source_title: null
+parent_proposal_id: null
+search_index:
+- to try backlog gated interventions
+- tests to order
+- big decisions pending
+summary: Gated backlog of interventions and tests not yet adopted -- each names its trigger.
+summary_short: Gated backlog of interventions and tests not yet adopted -- each names its trigger.
+claude_md: long
+content_hash: 110396c180c25cab98478823477879842fb917d92a1f96cca7ce6e4d24b4f2d1
