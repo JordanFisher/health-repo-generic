@@ -12,7 +12,7 @@ models:
   # Primary reasoning/coding model - use the best available
   primary:
     provider: anthropic
-    model: claude-fable-5
+    model: claude-fable-5-2
     # Fable's safety classifiers sometimes decline biology/medicine prompts -- which is
     # most of this repo. Opus 5 is the bio-safe second engine. See lib/anthropic_fallback.py.
     fallback_model: claude-opus-5
@@ -39,7 +39,7 @@ models:
   # Uses extended thinking with 64K token budget for deep analysis
   critic_claude:
     provider: anthropic
-    model: claude-fable-5
+    model: claude-fable-5-2
     fallback_model: claude-opus-5
     # NOTE: Fable/Opus 4.6+ use ADAPTIVE thinking. This budget is no longer sent as
     # `budget_tokens` (that 400s); callers translate it to {"type": "adaptive"} and use
@@ -51,7 +51,7 @@ models:
   # Uses larger thinking budget than individual critics for comprehensive synthesis
   aggregator:
     provider: anthropic
-    model: claude-fable-5
+    model: claude-fable-5-2
     fallback_model: claude-opus-5
     thinking_budget: 14000  # depth hint only -- see note on critic_claude
     effort: xhigh  # synthesis across three reviews is the highest-stakes step
