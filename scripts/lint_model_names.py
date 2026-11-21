@@ -27,6 +27,9 @@ MODEL_PATTERNS = [
     # GPT models (gpt-4, gpt-4o, gpt-4-turbo, gpt-5.2-pro, etc.)
     r'["\']gpt-\d+(?:\.\d+)?(?:-(?:pro|turbo|mini))?(?:-\d+)?["\']',
     r'["\']gpt-\d+o(?:-\d+)?["\']',  # gpt-4o style
+    # Codename-style ids (gemini-4-carbon, gemini-3-pro-image, gpt-6.2-astra, gpt-5.6-sol)
+    r'["\']gemini-\d+(?:\.\d+)?-[a-z]+(?:-[a-z]+)*["\']',
+    r'["\']gpt-\d+(?:\.\d+)?-[a-z]+["\']',
 ]
 
 # Files/directories to exclude from checking

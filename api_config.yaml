@@ -22,17 +22,16 @@ models:
   # Uses thinking_level: high for maximum reasoning depth
   critic:
     provider: google
-    model: gemini-3.1-pro-preview  # flagship; stable fallback is gemini-2.5-pro
-    # high on 3.1-pro == "Deep Think Mini": deep, but slow and pricey. Worth it for
-    # review work; use low/minimal for routine calls.
+    model: gemini-4-carbon  # Google flagship (Nov 2026). 2.5-pro is deprecated -- don't use as fallback
+    # high for review work; low for routine calls (4-series also accepts xhigh).
     thinking_level: high
 
-  # For second-opinion tasks - GPT 5.6 Sol with maximum reasoning
-  # Uses GPT-5.6 Sol via Responses API (terra is the cheaper tier if cost matters)
+  # For second-opinion tasks - GPT 6.2 Astra (OpenAI flagship) via Responses API
+  # gpt-6.2-sol is the cheaper second tier if cost matters. No Pro variant in 6.x.
   # Note: xhigh can take 30+ minutes for complex analysis
   critic_gpt:
     provider: openai
-    model: gpt-5.6-sol
+    model: gpt-6.2-astra
     reasoning_effort: xhigh  # review work is "important"; medium is the routine default
 
   # For second-opinion tasks - Claude as external critic
@@ -59,18 +58,18 @@ models:
   # For image understanding (vision tasks)
   image:
     provider: google
-    model: gemini-3-pro-image-preview
+    model: gemini-3-pro-image
 
   # For image generation (creating images)
   image_generation:
     provider: google
-    model: gemini-3-pro-image-preview
+    model: gemini-3-pro-image
 
   # For fast/cheap tasks (summarization, selection, simple queries)
   # Still use the best model - prefer quality over cost
   fast:
     provider: google
-    model: gemini-3.7-flash  # GA workhorse
+    model: gemini-3.8-flash  # stable fast/cheap workhorse
     thinking_level: low  # routine/mechanical work
 
   # Anthropic-side equivalent of `fast`, for scripts already on the Anthropic SDK that
@@ -101,11 +100,11 @@ providers:
 
   openai:
     # Uses OPENAI_API_KEY from .env
-    # GPT-5.5 specs: 400K context window, 128K max output
+    # GPT-6.2 Astra specs: 1.05M context window, 128K max output
     max_tokens: 16384
     temperature: 0.7
-    # Reasoning effort controls thinking depth (none/low/medium/high)
-    # For gpt-5.5-pro, xhigh is also available
+    # Reasoning effort: low/medium/high/xhigh/max. 'none' is REJECTED (400) on 6.x.
+    # Doctrine: xhigh for important work (tri-reviews), medium for routine.
     default_reasoning_effort: high
 
 # Task-specific overrides (apply on top of role defaults)
