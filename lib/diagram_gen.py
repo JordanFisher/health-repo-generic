@@ -1,5 +1,8 @@
 """Diagram generation using AI models.
 
+NOT RUNNABLE: imports lib.image_gen (get_style_guide), which has never been in this repo.
+If you repair it, call Gemini through the proxy's /v1/raw: /v1/generate drops thinking_level.
+
 This module generates technical diagrams through either:
 1. SVG mode: Generate SVG candidates → render → select best → optionally beautify
 2. Direct mode: Generate images directly using Gemini image generation (faster)
