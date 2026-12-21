@@ -69,8 +69,8 @@ models:
   # Still use the best model - prefer quality over cost
   fast:
     provider: google
-    model: gemini-3.8-flash  # stable fast/cheap workhorse
-    thinking_level: low  # routine/mechanical work
+    model: gemini-helium  # everyday fast/cheap workhorse (Dec 2026)
+    thinking_level: low  # routine/mechanical work; helium defaults to high if unset
 
   # Anthropic-side equivalent of `fast`, for scripts already on the Anthropic SDK that
   # only do mechanical JSON selection (goal ranking, insight relevance). Replaced the
