@@ -14,8 +14,8 @@ models:
     provider: anthropic
     model: claude-fable-5-2
     # Fable's safety classifiers sometimes decline biology/medicine prompts -- which is
-    # most of this repo. Opus 5.5 is the bio-safe second engine. See lib/anthropic_fallback.py.
-    fallback_model: claude-opus-5-5
+    # most of this repo. Opus 5.6 is the bio-safe second engine. See lib/anthropic_fallback.py.
+    fallback_model: claude-opus-5-6
     effort: high  # general-purpose; the review roles below go xhigh
 
   # For critique and second-opinion tasks - external perspective (Gemini)
@@ -39,7 +39,7 @@ models:
   critic_claude:
     provider: anthropic
     model: claude-fable-5-2
-    fallback_model: claude-opus-5-5
+    fallback_model: claude-opus-5-6
     # NOTE: Fable/Opus 4.6+ use ADAPTIVE thinking. This budget is no longer sent as
     # `budget_tokens` (that 400s); callers translate it to {"type": "adaptive"} and use
     # it only to size max_tokens. Kept as a depth hint.
@@ -51,7 +51,7 @@ models:
   aggregator:
     provider: anthropic
     model: claude-fable-5-2
-    fallback_model: claude-opus-5-5
+    fallback_model: claude-opus-5-6
     thinking_budget: 14000  # depth hint only -- see note on critic_claude
     effort: xhigh  # synthesis across three reviews is the highest-stakes step
 
@@ -78,7 +78,7 @@ models:
   fast_claude:
     provider: anthropic
     model: claude-haiku-5-5
-    fallback_model: claude-opus-5-5
+    fallback_model: claude-opus-5-6
     effort: low  # mechanical JSON selection
 
   # For embedding/search
